@@ -5,7 +5,7 @@
 * Bu depoda yayınlanan kodlar
 
 ### ROS Kinetic Kurulumu
-* ROS depolarını Ubuntu'nun paket yöneticisine ekliyoruz. Bunun için Ubuntu'da terminal programını çalıştırıyoruz ve aşağıdaki komutu çalıştırıyoruz.
+* ROS depolarını Ubuntu'nun paket yöneticisine ekliyoruz. Bunun için Ubuntu'da terminal programını çalıştırıyoruz ve aşağıdaki komutu çalıştırıyoruz. Buradan sonra belirtilen komutlar terminal programında çalıştırılacak.
 
 ```
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
