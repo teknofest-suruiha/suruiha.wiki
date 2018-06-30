@@ -57,7 +57,7 @@ _Gazebo simülatörü ilk defa çalıştığında model veritabanını internett
 ```
 rosrun uav_ground_control keyboard_control.py _pose:=zephyr0_pose _control:=zephyr0_control
 ```
-* Uçağı uçurmak için a tuşuna basıp motoru çalıştırıyoruz. Motorun gücü belirli bir seviyeye geldiğinde uçak kalkış yapacaktır. Daha sonra q ve e tuşlarıyla uçağın sağ veya sola yönelmesini kontrol ediyoruz. Burada önemli olan basılan tuşların çalışabilmesi için terminal ekranı aktif olması gerekiyor. Yoksa basılan tuşları işlemiyor `keyboard_control.py` programı.
+* Uçağı uçurmak için `a` tuşuna basıp motoru çalıştırıyoruz. Motorun gücü belirli bir seviyeye geldiğinde uçak kalkış yapacaktır. Daha sonra `q` ve `e` tuşlarıyla uçağın sağ veya sola yönelmesini kontrol ediyoruz. Burada önemli olan basılan tuşların çalışabilmesi için terminal ekranı aktif olması gerekiyor. Yoksa basılan tuşları işlemiyor `keyboard_control.py` programı.
 * `_pose:=` ve `_control:=` argumanları `keyboard_control.py` tarafından uçağın pozunu hangi ROS konusundan alacağını ve uçağı kontrol etmek için hangi ROS konusunun kullanılacağını belirliyor.
 * Iris quadrotor'u simüle edip kontrol etmek istersek. Aşağı şekilde simülatörü çalıştırıyoruz.
 ```
@@ -68,4 +68,5 @@ roslaunch uav_gazebo iris_runway.launch
 ```
 rosrun uav_ground_control keyboard_control.py _pose:=iris0_pose _control:=iris0_control 
 ```
-* Quadrator'un kalkışını sağlamak için yine a tuşuyla tüm motorlara aynı kalkış gücünü veriyoruz. Kalkıştan sonra quadrotor'un hareketini `w` ve `s` veya `q` ve `e` tuşlarıyla yönlendirebilirsiniz.
+* Quadrator'un kalkışını sağlamak için yine `a` tuşuyla tüm motorlara aynı kalkış gücünü veriyoruz. Kalkıştan sonra quadrotor'un hareketini `w` ve `s` veya `q` ve `e` tuşlarıyla yönlendirebilirsiniz.
+* Quadrator'u kontrol ederken dikkat edilmesi gereken diğer bir hususta eğer motor kuvveti aynı kalırsa quadrator sürekli olarak yükselmeye devam edecektir. Quadrotor'u belirli yükseklikte tutmak için motor gücü yüksekliğe göre dinamik olarak ayarlamak gerekmektedir.
