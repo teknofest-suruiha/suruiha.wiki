@@ -1,1 +1,0 @@
-# [Kurulum](kurulum)
