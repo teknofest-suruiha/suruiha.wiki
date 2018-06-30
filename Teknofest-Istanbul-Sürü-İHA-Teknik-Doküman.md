@@ -1,1 +1,0 @@
-# [Sistem Kurulumu](https://github.com/okanasik/suruiha/wiki/Sistem-Kurulumu)
