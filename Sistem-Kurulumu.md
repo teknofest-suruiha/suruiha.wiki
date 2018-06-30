@@ -26,7 +26,26 @@ sudo apt-get update
 ```
 sudo apt-get install ros-kinetic-desktop
 ```
-
-
+### Gazebo9 Kurulumu
+* Gazebo depolarını Ubuntu'nun paket yöneticisine ekliyoruz.
+```
+sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-latest.list'
+```
+* Depo anahtarlarını kuruyoruz.
+```
+wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+```
+* Paket yöneticisini güncelliyoruz.
+```
+sudo apt-get update
+```
+* Kullanılacak Gazebo paketlerini kuruyoruz.
+```
+sudo apt-get install gazebo9 libgazebo9-dev
+```
+* Ayrıca ROS ve Gazebo simülasyonunun birlikte kullanılmasını sağlayan paketi gazebo_ros paketini kuruyoruz.
+```
+sudo apt-get install ros-kinetic-gazebo9-ros
+```
 
 
