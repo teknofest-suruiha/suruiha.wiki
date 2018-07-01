@@ -5,7 +5,7 @@
 * Bu depoda yayınlanan kodlar
 
 ***
-Bu sistemin VMWare Workstation programıyla hazırlanmış bir sanal makina olarak kurulmuş versiyonunu şu adresten [https://yadi.sk/d/0jjqnmqq3YdzU5](https://yadi.sk/d/0jjqnmqq3YdzU5) indirebilirsiniz. Bu sistemi çalıştırmak için VmWare Workstation Player programının bilgisayarınızda kurulu olması gerekmektedir. Windows işletim sistemleri için şu adresten [https://my.vmware.com/en/web/vmware/free#desktop_end_user_computing/vmware_workstation_player/14_0](https://my.vmware.com/en/web/vmware/free#desktop_end_user_computing/vmware_workstation_player/14_0) indirilebilir. Simulasyon ortamı kendi başına çok fazla kaynak tükettiği için sanal makina yerine kendi bilgisayarlarınıza kurulum yapmanız çalışma performansınızı daha fazla arttıracaktır.
+Bu sistemin VMWare Workstation programıyla hazırlanmış bir sanal makina olarak kurulmuş versiyonunu şu adresten [https://yadi.sk/d/0jjqnmqq3YdzU5](https://yadi.sk/d/0jjqnmqq3YdzU5) indirebilirsiniz. Bu sistemi çalıştırmak için VmWare Workstation Player programının bilgisayarınızda kurulu olması gerekmektedir. Sanal makinanın kullanıcı adı `teknofest` şifresi de `teknofest` Windows işletim sistemleri için şu adresten [https://my.vmware.com/en/web/vmware/free#desktop_end_user_computing/vmware_workstation_player/14_0](https://my.vmware.com/en/web/vmware/free#desktop_end_user_computing/vmware_workstation_player/14_0) indirilebilir. Simulasyon ortamı kendi başına çok fazla kaynak tükettiği için sanal makina yerine kendi bilgisayarlarınıza kurulum yapmanız çalışma performansınızı daha fazla arttıracaktır.
 ***
 
 
