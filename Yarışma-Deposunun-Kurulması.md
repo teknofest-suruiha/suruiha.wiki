@@ -5,6 +5,11 @@
 ```
 source /opt/ros/kinetic/setup.bash
 ```
+
+***
+_Linux işletim sistemlerinde nokta ile başlayan dosya ve dizin isimleri o dosyanın gizli olmasını sağlar. Yani dosya yöneticisiyle`/home/teknofest/` dizinine gidip bakarsanız .bashrc dosyasını bulamazsınız. Dosyayı görmek için `View` veya `Görünüm` menüsünden gizli dosyaları göster seçeneği etkinleştirilmelidir. Daha sonra betik dosyası metin düzenleyici (gedit) programla değiştirilebilir._
+***
+
 * Yaptığımız değişikliğin etkin olabilmesi için mevcut terminali kapatıp yeni bir terminal açıyoruz.
 * _catkin workspace_ için ev dizininimizde yeni bir klasör oluşturuyoruz.
 ```
