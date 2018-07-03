@@ -1,5 +1,5 @@
 ## ROS Geliştirme Ortamının Kurulması
-* Yarışma deposu bir kaç tane ROS paketinden oluşmaktadır. Bu sebeple önce ROS paketlerinin geliştirme ortamı olan ROS _caktin workspace_ oluşturmamız gerekiyor.
+* Yarışma deposu birkaç tane ROS paketinden oluşmaktadır. Bu sebeple önce ROS paketlerinin geliştirme ortamı olan ROS _caktin workspace_ oluşturmamız gerekiyor.
 * ROS geliştirme ortamının terminalden ulaşılabilmesi için kurulum betiğini terminal'in başlangıç betiğine ekliyoruz.
   * `/home/teknofest/.bashrc` dosyasının sonuna aşağıdaki betiği ekliyoruz. Dosyayı kaydedip kapatıyoruz. Bizim Ubuntu kullanıcı adımız teknofest olduğu için patikamız bu şekilde oluyor. Sizin bilgisayarınızda `/home/<username>/.bashrc` şeklinde olacaktır.
 ```
@@ -11,7 +11,7 @@ _Linux işletim sistemlerinde nokta ile başlayan dosya ve dizin isimleri o dosy
 ***
 
 * Yaptığımız değişikliğin etkin olabilmesi için mevcut terminali kapatıp yeni bir terminal açıyoruz.
-* _catkin workspace_ için ev dizininimizde yeni bir klasör oluşturuyoruz.
+* _catkin workspace_ için ev dizinimizde yeni bir klasör oluşturuyoruz.
 ```
 mkdir -p ~/catkin_ws/src
 ```
@@ -20,7 +20,7 @@ mkdir -p ~/catkin_ws/src
 catkin_make
 ```
 ## Yarışma Deposunun Kurulması
-* `catkin_ws` altında `src` isimli bir dizin bulunuyor. Tüm yarışma paketleri bu dizin altında bulunacak. Yarışma paketlerini github'dan alabilmek aşağıdaki komutla git kuruyoruz.
+* `catkin_ws` altında `src` isimli bir dizin bulunuyor. Tüm yarışma paketleri bu dizin altında bulunacak. Yarışma paketlerini github'dan alabilmek için aşağıdaki komutla git kuruyoruz.
 ```
 sudo apt-get install git
 ```
@@ -62,9 +62,9 @@ _Gazebo simülatörü ilk defa çalıştığında model veritabanını internett
 ```
 rosrun uav_ground_control keyboard_control.py _pose:=zephyr0_pose _control:=zephyr0_control
 ```
-* Uçağı uçurmak için `a` tuşuna basıp motoru çalıştırıyoruz. Motorun gücü belirli bir seviyeye geldiğinde uçak kalkış yapacaktır. Daha sonra `q` ve `e` tuşlarıyla uçağın sağ veya sola yönelmesini kontrol ediyoruz. Burada önemli olan basılan tuşların çalışabilmesi için terminal ekranı aktif olması gerekiyor. Yoksa basılan tuşları işlemiyor `keyboard_control.py` programı.
+* Uçağı uçurmak için `a` tuşuna basıp motoru çalıştırıyoruz. Motorun gücü belirli bir seviyeye geldiğinde uçak kalkış yapacaktır. Daha sonra `q` ve `e` tuşlarıyla uçağın sağ veya sola yönelmesini kontrol ediyoruz. Burada önemli olan basılan tuşların çalışabilmesi için terminal ekranının aktif olması gerekiyor. Yoksa basılan tuşları işlemiyor `keyboard_control.py` programı.
 * `_pose:=` ve `_control:=` argumanları `keyboard_control.py` tarafından uçağın pozunu hangi ROS konusundan alacağını ve uçağı kontrol etmek için hangi ROS konusunun kullanılacağını belirliyor.
-* Iris quadrotor'u simüle edip kontrol etmek istersek. Aşağı şekilde simülatörü çalıştırıyoruz.
+* Iris quadrotor'u simüle edip kontrol etmek istersek aşağı şekilde simülatörü çalıştırıyoruz.
 ```
 roslaunch uav_gazebo iris_runway.launch
 ```
@@ -74,4 +74,4 @@ roslaunch uav_gazebo iris_runway.launch
 rosrun uav_ground_control keyboard_control.py _pose:=iris0_pose _control:=iris0_control 
 ```
 * Quadrator'un kalkışını sağlamak için yine `a` tuşuyla tüm motorlara aynı kalkış gücünü veriyoruz. Kalkıştan sonra quadrotor'un hareketini `w` ve `s` veya `q` ve `e` tuşlarıyla yönlendirebilirsiniz.
-* Quadrator'u kontrol ederken dikkat edilmesi gereken diğer bir hususta eğer motor kuvveti aynı kalırsa quadrator sürekli olarak yükselmeye devam edecektir. Quadrotor'u belirli yükseklikte tutmak için motor gücü yüksekliğe göre dinamik olarak ayarlamak gerekmektedir.
+* Quadrator'u kontrol ederken dikkat edilmesi gereken diğer bir husus da motor kuvvetidir. Eğer motor kuvveti aynı kalırsa quadrator sürekli olarak yükselmeye devam edecektir. Quadrotor'u belirli yükseklikte tutmak için motor gücünü yüksekliğe göre dinamik olarak ayarlamak gerekmektedir.
