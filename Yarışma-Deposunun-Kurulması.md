@@ -39,7 +39,7 @@ catkin_make
 * ROS geliştirme ortamının bizim paketlerimizi bulabilmesi için bir betiği başlangıca eklememiz ve ortam değişkeninde değişiklik yapmamız gerekiyor. Aşağıdaki iki komutu terminal başlangıç betiğinin `/home/teknofest/.bashrc` sonuna ekliyoruz.
 ```
 source /home/teknofest/catkin_ws/devel/setup.bash
-export ROS_PACKAGE_PATH=$ROS_PACKAGE_PATH/home/teknofest/catkin_ws/src
+export ROS_PACKAGE_PATH=$ROS_PACKAGE_PATH:/home/teknofest/catkin_ws/src
 ```
 * Gazebo simülasyonunun bizim geliştirdiğimiz simülasyon eklentilerini ve modellerini bulabilmesi için aşağıdaki ortam değişkenlerini başlangıç betiğine eklememiz gerekiyor.
 ```
