@@ -24,24 +24,25 @@ catkin_make
 ```
 sudo apt-get install git
 ```
-* `src` dizinine gidip yarışma paketlerini bu dizine çekiyoruz.
+* `src` dizinine gidip yarışma paketlerini bu dizine çekiyoruz. İki tane yarışma deposu var. `suruiha` deposu simülasyon ortamı ile ilgili paketleri içerirken, `suruiha_sample_team` deposu takımların kodlarını geliştirmelerinde kolaylık sağlayacak örnek paketleri içeriyor.
 ```
 cd /home/teknofest/catkin_ws/src
-git clone git@github.com:okanasik/suruiha.git
+git clone git@github.com:teknofest-suruiha/suruiha.git
+git clone git@github.com:teknofest-suruiha/suruiha_sample_team.git
 ```
-* `/home/teknofest/catkin_ws/src` altında `suruiha` diye bir dizin oluşacak. `suruiha` dizini altında yarışmada kullanılacak tüm simülasyon modülleri ve kodları bulunuyor.
+* `/home/teknofest/catkin_ws/src` altında `suruiha` ve `suruiha_sample_team` diye iki dizin oluşacak. `suruiha` dizini altında yarışmada kullanılacak tüm simülasyon modülleri ve kodları bulunuyor. `suruiha_sample_team` dizini yarışma kodlarını geliştirme ve İHA'ları kontrol etmeye örneklik oluşturacak kodları içeriyor.
 * Tüm kurulum ortamının doğru şekilde kurulduğunu test etmek için aşağıdaki komutla yarışma paketlerini derliyoruz. `catkin_make` komutundan sonra derleme mesajları göreceksiniz. Eğer bu aşamada bir hata alırsanız bir önceki kurulum adımlarından birinde bir sorun olmuştur. Aldığınız hata mesajını suruiha slack kanalından veya github'daki issue kısmında bildiriniz.
 ```
 cd /home/teknofest/catkin_ws
 catkin_make
 ```
 * Bu adımla birlikte `/home/teknofest/catkin_ws` dizini altında `devel` ve `build` dizinleri oluşturuldu.
-* ROS geliştirme ortamının bizim paketlerimizi bulabilmesi için bir betiği başlangıca eklememiz ve ortam değişkeninde değişiklik yapmamız gerekiyor. Aşağıdaki iki komutu terminal başlangıç betiğinin `/home/teknofest/.bashrc` sonuna ekliyoruz.
+* ROS geliştirme ortamının bizim paketlerimizi bulabilmesi için başlangıç betiğinde ve ortam değişkeninde değişiklik yapmamız gerekiyor. Aşağıdaki iki komutu terminal başlangıç betiğinin `/home/teknofest/.bashrc` sonuna ekliyoruz.
 ```
 source /home/teknofest/catkin_ws/devel/setup.bash
 export ROS_PACKAGE_PATH=$ROS_PACKAGE_PATH:/home/teknofest/catkin_ws/src
 ```
-* Gazebo simülasyonunun bizim geliştirdiğimiz simülasyon eklentilerini ve modellerini bulabilmesi için aşağıdaki ortam değişkenlerini başlangıç betiğine eklememiz gerekiyor.
+* Ayrıca Gazebo simülasyonunun bizim geliştirdiğimiz simülasyon eklentilerini ve modellerini bulabilmesi için aşağıdaki ortam değişkenlerini başlangıç betiğine eklememiz gerekiyor.
 ```
 export GAZEBO_MODEL_PATH=/home/teknofest/catkin_ws/src/suruiha/uav_description/gazebo_models/
 export GAZEBO_PLUGIN_PATH=/home/teknofest/catkin_ws/devel/lib/
@@ -60,10 +61,10 @@ _Gazebo simülatörü ilk defa çalıştığında model veritabanını internett
 ***
 * Uçağı klavye ile kontrol edebilmek için yeni bir terminal ekranı çalıştırıp aşağıdaki komutu çalıştırıyoruz.
 ```
-rosrun uav_ground_control keyboard_control.py _pose:=zephyr0_pose _control:=zephyr0_control
+ rosrun uav_sample_controller keyboard_controller.py _pose:=zephyr0_pose _control:=zephyr0_control _name:=zephyr0
 ```
-* Uçağı uçurmak için `a` tuşuna basıp motoru çalıştırıyoruz. Motorun gücü belirli bir seviyeye geldiğinde uçak kalkış yapacaktır. Daha sonra `q` ve `e` tuşlarıyla uçağın sağ veya sola yönelmesini kontrol ediyoruz. Burada önemli olan basılan tuşların çalışabilmesi için terminal ekranının aktif olması gerekiyor. Yoksa basılan tuşları işlemiyor `keyboard_control.py` programı.
-* `_pose:=` ve `_control:=` argumanları `keyboard_control.py` tarafından uçağın pozunu hangi ROS konusundan alacağını ve uçağı kontrol etmek için hangi ROS konusunun kullanılacağını belirliyor.
+* Uçağı uçurmak için `a` tuşuna basıp motoru çalıştırıyoruz. Motorun gücü belirli bir seviyeye geldiğinde uçak kalkış yapacaktır. Daha sonra `q` ve `e` tuşlarıyla uçağın sağ veya sola yönelmesini kontrol ediyoruz. Burada önemli olan basılan tuşların çalışabilmesi için terminal ekranının aktif olması gerekiyor. Yoksa basılan tuşları işlemiyor `keyboard_controller.py` programı.
+* `_pose:=` ve `_control:=` argumanları `keyboard_controler.py` tarafından uçağın pozunu hangi ROS konusundan alacağını ve uçağı kontrol etmek için hangi ROS konusunun kullanılacağını belirliyor.
 * Iris quadrotor'u simüle edip kontrol etmek istersek aşağı şekilde simülatörü çalıştırıyoruz.
 ```
 roslaunch uav_gazebo iris_runway.launch
@@ -71,7 +72,7 @@ roslaunch uav_gazebo iris_runway.launch
 * Bu komut simülatör ortamını ve uçağı kontrol etmek için gerekli olan ROS modüllerini çalıştırıyor.
 * Quadrotor'u klavye ile kontrol etmek için yeni bir terminal ekranında aşağıdaki komutu çalıştırıyoruz.
 ```
-rosrun uav_ground_control keyboard_control.py _pose:=iris0_pose _control:=iris0_control 
+rosrun uav_sample_controller keyboard_controller.py _pose:=iris0_pose _control:=iris0_control _name:=iris0
 ```
 * Quadrator'un kalkışını sağlamak için yine `a` tuşuyla tüm motorlara aynı kalkış gücünü veriyoruz. Kalkıştan sonra quadrotor'un hareketini `w` ve `s` veya `q` ve `e` tuşlarıyla yönlendirebilirsiniz.
 * Quadrator'u kontrol ederken dikkat edilmesi gereken diğer bir husus da motor kuvvetidir. Eğer motor kuvveti aynı kalırsa quadrator sürekli olarak yükselmeye devam edecektir. Quadrotor'u belirli yükseklikte tutmak için motor gücünü yüksekliğe göre dinamik olarak ayarlamak gerekmektedir.
