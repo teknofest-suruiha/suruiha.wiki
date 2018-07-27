@@ -9,4 +9,45 @@ Parametreler ve değer aralıkları:
   * `index` anahtarı 0 ile N arasında tam sayı alır. Özellikleri verilen İHA'nın indeksini verir.
   * `type` anahtarın işaret ettiği değer sadece iki değişik sözcük dizisi alabiliyor; `zephyr` ve `iris`. 
   * `sensor` anahtarı başka bir sözlük tipinde parametreye işaret eder. Bu değerin `min_height` ve `max_height` adında iki tane anahtarı vardır. Bu değerler 0 ile 5000 arasında değişen reel sayıdır. Birimi metredir. Bu İHA'nın hangi yükseklikteyken nesneleri tanıyabileceğini belirtir.
-  * `battery_capacity` anahtarı bu İHA'nın pil kapasitesini gösterir. 100 ile 1000 arasındadır. Her İHA tipinin pil tüketim çarpanları tüm yarışma boyunca sabit kalacağı için her takım bu sayıyı kullanıp her İHA'nın yaklaşık ne kadar süre havada kalabileceğini hesaplayabilir.
+  * `battery_capacity` anahtarı bu İHA'nın pil kapasitesini gösterir. 100 ile 10000 arasındadır. Her İHA tipinin pil tüketim çarpanları tüm yarışma boyunca sabit kalacağı için her takım bu sayıyı kullanıp her İHA'nın yaklaşık ne kadar süre havada kalabileceğini hesaplayabilir.
+
+## Örnek Senaryo yaml dosyası
+```
+num_uavs:2
+comm_distance:1000
+area_size:
+  width:1000
+  height:1000
+runway:
+  left_bottom:
+    x:980
+    y:-1000
+  right_top:
+    x:1000
+    y:-800
+uavs:
+- index:0
+  type:'zephyr'
+  sensor:
+    min_height:30
+    max_height:100
+  battery_capacity:980
+- index:0
+  type:'iris'
+  sensor:
+    min_height:30
+    max_height:80
+  battery_capacity:2000
+- index:1
+  type:'zephyr'
+  sensor:
+    min_height:50
+    max_height:120
+  battery_capacity:500
+- index:1
+  type:'iris'
+  sensor:
+    min_height:10
+    max_height:90
+  battery_capacity:1000
+```
