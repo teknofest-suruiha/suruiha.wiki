@@ -7,6 +7,9 @@ roslaunch roboakut run_uav.launch scenario:=two_uav_small_area uav_index:=1
 ```
 Bu örnekte takımın adı `roboakut` ve iki komut arasındaki farkın `uav_index` olduğuna dikkat edilmesi gerekiyor.
 
-Takımlar `run_uav.launch` ile genel bir İHA kodu çalışacaktır. Bu kod senaryoya ait parametreleri okuyup hangi İHA'yı kontrol edeceğine karar verecek ve o İHA ile ilgili ROS konularını dinleyebilir ve mesaj gönderebilir olacaktır. Mesela yukardaki örneği düşünürsek ilk komutla çalıştırılan ROS düğümü `iris0` ve ikinci komutla çalıştırılan ROS düğümü `zephyr1` isimli İHA'yı kontrol edebilir.
+Takımlar `run_uav.launch` ile genel bir İHA kodu çalışacaktır. Bu kod senaryoya ait parametreleri okuyup hangi İHA'yı kontrol edeceğine karar verecek ve o İHA ile ilgili ROS konularını dinleyebilir ve mesaj gönderebilir olacaktır. Mesela yukardaki örneği düşünürsek ilk komutla çalıştırılan ROS düğümü `iris0` ve ikinci komutla çalıştırılan ROS düğümü `zephyr1` isimli İHA'yı kontrol edebilir. İstediği İHA türünü seçebilir ama İHA'ların indekslerini `uav_index` parametresinden alması gerekmektedir.
+
+## Bağımlılıklar
+Eğer geliştirilen takım kodunun kullandığı paket veya kütüphaneler kurulum adımında olmayan ROS paketleri veya sistem kütüphaneleri içeriyorsa bunların organizasyon ekibine bildirilmesi gerekmektedir. Bu paketlerin Ubuntu 16.04 paket yöneticisindeki tam adının tespit edilip tam adıyla bildirilmesi gerekmektedir. Eğer açık kaynaktan kurulan veya Ubuntu 16.04 paket yöneticisinde olmayan paketler varsa kaynak kodları ve detaylı derleme ve kurulum adımları organizasyon ekibine ulaştırılması gerekmektedir. **Tüm bu bağımlılık bildiriminin en geç yarışmadan 1 hafta önce yapılması gerekmektedir.**
 
 Takım kodlarının yapısı hakkında daha detaylı bilgiler için [Örnek Takım](Örnek-Takım) sayfasına bakınız.
