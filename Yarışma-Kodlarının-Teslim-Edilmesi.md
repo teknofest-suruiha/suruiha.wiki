@@ -9,4 +9,4 @@ Bu örnekte takımın adı `roboakut` ve iki komut arasındaki farkın `uav_inde
 
 Takımlar `run_uav.launch` ile genel bir İHA kodu çalışacaktır. Bu kod senaryoya ait parametreleri okuyup hangi İHA'yı kontrol edeceğine karar verecek ve o İHA ile ilgili ROS konularını dinleyebilir ve mesaj gönderebilir olacaktır. Mesela yukardaki örneği düşünürsek ilk komutla çalıştırılan ROS düğümü `iris0` ve ikinci komutla çalıştırılan ROS düğümü `zephyr1` isimli İHA'yı kontrol edebilir.
 
-Takım kodlarının yapısı hakkında daha detaylı bilgiler için [Örnek Takım](Örnek Takım) sayfasına bakınız.
+Takım kodlarının yapısı hakkında daha detaylı bilgiler için [Örnek Takım](Örnek-Takım) sayfasına bakınız.
