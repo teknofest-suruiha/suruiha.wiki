@@ -1,5 +1,5 @@
 ## ROS Geliştirme Ortamının Kurulması
-* Yarışma deposu birkaç tane ROS paketinden oluşmaktadır. Bu sebeple önce ROS paketlerinin geliştirme ortamı olan ROS _caktin workspace_ oluşturmamız gerekiyor.
+* Yarışma deposu birkaç tane ROS paketinden oluşmaktadır. Bu sebeple önce ROS paketlerinin geliştirme ortamı olan ROS _catkin workspace_ oluşturmamız gerekiyor.
 * ROS geliştirme ortamının terminalden ulaşılabilmesi için kurulum betiğini terminal'in başlangıç betiğine ekliyoruz.
   * `/home/teknofest/.bashrc` dosyasının sonuna aşağıdaki betiği ekliyoruz. Dosyayı kaydedip kapatıyoruz. Bizim Ubuntu kullanıcı adımız teknofest olduğu için patikamız bu şekilde oluyor. Sizin bilgisayarınızda `/home/<username>/.bashrc` şeklinde olacaktır.
 ```
