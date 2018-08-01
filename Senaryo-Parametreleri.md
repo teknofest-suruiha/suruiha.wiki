@@ -1,4 +1,4 @@
-Senaryo parametreleri senaryo çalıştırıldığında otomatik olarak ROS parametre sunucusuna yüklenir. Detaylı bilgi için [Senaryonun Çalıştırılması](Senaryonun-Çalıştırılması) sayfasına bakınız. Daha sonra çalıştırılan İHA ROS düğümlere parametre sunucusundan bu parametrelere ulaşabilir. Detaylı bilgi için [Örnek Takım](Örnek-Takım) sayfasının ilgili kısmına bakınız.
+Senaryo parametreleri senaryo çalıştırıldığında otomatik olarak ROS parametre sunucusuna yüklenir. Daha sonra çalıştırılan İHA ROS düğümlere parametre sunucusundan bu parametrelere ulaşabilir. _Detaylı bilgi için [Örnek Takım](Örnek-Takım) ve [Senaryonun Çalıştırılması](Senaryonun-Çalıştırılması) sayfalarına bakınız._
 
 Parametreler ve değer aralıkları:
 * `num_uavs` 1'den N'e kadar tam sayı. Senaryoda kaç tane İHA'nın kullanılacağını belirler.
