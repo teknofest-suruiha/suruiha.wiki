@@ -12,58 +12,59 @@ Parametreler ve değer aralıkları:
   * `battery_capacity` anahtarı bu İHA'nın pil kapasitesini gösterir. 100 ile 10000 arasındadır. Her İHA tipinin pil tüketim çarpanları tüm yarışma boyunca sabit kalacağı için her takım bu sayıyı kullanıp her İHA'nın yaklaşık ne kadar süre havada kalabileceğini hesaplayabilir.
 
 ## Örnek Senaryo yaml dosyası
-```
-num_uavs:2
-comm_distance:1000
-area_size:{
-  width:1000
-  height:1000
+```yaml
+num_uavs: 2
+comm_distance: 10000
+area_size: {
+  width: 1000,
+  height: 1000
 }
-runway:{
-  left_bottom:{
-    x:980
-    y:-1000
-  }
-  right_top:{
-    x:1000
-    y:-800
+runway: {
+  left_bottom: {
+    x: 980,
+    y: -1000
+  },
+  right_top: {
+    x: 1000,
+    y: -800
   }
 }
-uavs:[
-- {
-  index:0
-  type:'zephyr'
-  sensor:{
-    min_height:30
-    max_height:100
-  }
-  battery_capacity:980
-  }
-- {
-  index:0
-  type:'iris'
-  sensor:{
-    min_height:30
-    max_height:80
-  }
-  battery_capacity:2000
-- {
-  index:1
-  type:'zephyr'
-  sensor:{
-    min_height:50
-    max_height:120
-  }
-  battery_capacity:500
-  }
-- {
-  index:1
-  type:'iris'
-  sensor:{
-    min_height:10
-    max_height:90
-  }
-  battery_capacity:1000
+uavs: [
+  {
+  index: 0,
+  type: 'zephyr',
+  sensor: {
+    min_height: 30,
+    max_height: 100
+  },
+  battery_capacity: 980
+  },
+  {
+  index: 0,
+  type: 'iris',
+  sensor: {
+    min_height: 30,
+    max_height: 80
+  },
+  battery_capacity: 2000
+  },
+  {
+  index: 1,
+  type: 'zephyr',
+  sensor: {
+    min_height: 50,
+    max_height: 120
+  },
+  battery_capacity: 500
+  },
+  {
+  index: 1,
+  type: 'iris',
+  sensor: {
+    min_height: 10,
+    max_height: 90
+  },
+  battery_capacity: 1000
   }
 ]
 ```
