@@ -65,7 +65,7 @@ _Gazebo simülatörü ilk defa çalıştığında model veritabanını internett
 ```
 * Böylece _zephyr0_ isimli uçağı uçarmak istediğimizi klavye kontrolcüsüne belirtmiş oluyoruz.
 * `_name:=` argumanı `keyboard_controler.py` tarafından hangi İHA'nın kontrol edileceğini, pozunu hangi ROS konusundan alacağını ve uçağı kontrol etmek için hangi ROS konusunun kullanılacağını belirliyor.
-* Uçağı uçurmak için `a` tuşuna basıp motoru çalıştırıyoruz. Motorun gücü belirli bir seviyeye geldiğinde uçak kalkış yapacaktır. (_Yaklaşık 400'den sonra uçak ilerlemeye başlayacak ve kalkış yapacaktır._) Daha sonra `q` ve `e` tuşlarıyla uçağın sağ veya sola yönelmesini kontrol ediyoruz. Burada önemli olan basılan tuşların çalışabilmesi için terminal ekranının aktif olması gerekiyor. Yoksa basılan tuşlar `keyboard_controller.py` programı tarafından işlenmiyor.
+* Uçağı uçurmak için `a` tuşuna basıp motoru çalıştırıyoruz. Motorun gücü belirli bir seviyeye geldiğinde uçak kalkış yapacaktır. (_Yaklaşık 400'den sonra uçak kalkış yapmaya başlayacaktır._) Daha sonra `q` ve `e` tuşlarıyla uçağın sağ veya sola yönelmesini kontrol ediyoruz. Burada önemli olan basılan tuşların çalışabilmesi için terminal ekranının aktif olması gerekiyor. Yoksa basılan tuşlar `keyboard_controller.py` programı tarafından işlenmiyor.
 
 * **Iris** quadrotor'u klavye ile kontrol etmek için yeni bir terminal ekranında aşağıdaki komutu çalıştırıyoruz.
 ```
