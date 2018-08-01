@@ -48,31 +48,28 @@ export GAZEBO_MODEL_PATH=/home/teknofest/catkin_ws/src/suruiha/uav_description/g
 export GAZEBO_PLUGIN_PATH=/home/teknofest/catkin_ws/devel/lib/
 ```
 ## Simülasyonun Çalıştırılması ve Testi
-* Yarışma ortamında iki tane farklı İHA bulunuyor; sabit kanatlı uçak **zephyr** ve çoklu döner kanatlı **iris**. Bu İHA'ları test etmek için iki tane basit dünya bulunuyor. Geniş düz bir alan ve ufak bir kalkış pisti.
+* Yarışma ortamında iki tane farklı İHA bulunuyor; sabit kanatlı uçak **zephyr** ve çoklu döner kanatlı **iris**. Bu İHA'ları test etmek için bir tane basit dünya bulunuyor. Geniş düz bir alan ve ufak bir kalkış pisti.
 * İHA'ları uçurabilmek için takımlar her bir İHA için ayrı bir kontrolcü geliştireceklerdir. Biz test edebilmek için klavyeden girilen komutlarla İHA'ları kontrol edeceğiz.
-* **Zephyr** uçağını simülasyonda çalıştırıp uçurmak için terminalde aşağıdaki kodları çalıştırın
-```
-roslaunch uav_gazebo zephyr_runway.launch
-```
+* Aşağıdaki komutla runway dünyasını çalıştırıyoruz. Bu dünyada sadece 6 tane **zephyr** ve **iris** İHA'ları bulunuyor. Bu dünyanın amacı sadece İHA'ları uçurmak ve havadayken kontrol etmek olduğu için şu an için gerekli olmayan yarışma modülleri çalışmıyor.
 * Bu komut simülatör ortamını ve uçağı kontrol etmek için gerekli olan ROS modüllerini çalıştırıyor.
+```
+roslaunch uav_gazebo runway.launch
+```
 
 ***
 _Gazebo simülatörü ilk defa çalıştığında model veritabanını internetten yüklediği için açılışı gecikebiliyor. Bu sebeple sabırla simülatör ekranının gelmesini bekleyin_
 ***
-* Uçağı klavye ile kontrol edebilmek için yeni bir terminal ekranı çalıştırıp aşağıdaki komutu çalıştırıyoruz.
+* **Zephyr** uçağını simülasyonda kontrol etmek ve uçurmak için terminalde aşağıdaki komutları çalıştırıyoruz.
 ```
- rosrun uav_sample_controller keyboard_controller.py _pose:=zephyr0_pose _control:=zephyr0_control _name:=zephyr0
+ rosrun sample_team keyboard_controller.py _name:=zephyr0
 ```
-* Uçağı uçurmak için `a` tuşuna basıp motoru çalıştırıyoruz. Motorun gücü belirli bir seviyeye geldiğinde uçak kalkış yapacaktır. Daha sonra `q` ve `e` tuşlarıyla uçağın sağ veya sola yönelmesini kontrol ediyoruz. Burada önemli olan basılan tuşların çalışabilmesi için terminal ekranının aktif olması gerekiyor. Yoksa basılan tuşları işlemiyor `keyboard_controller.py` programı.
-* `_pose:=` ve `_control:=` argumanları `keyboard_controler.py` tarafından uçağın pozunu hangi ROS konusundan alacağını ve uçağı kontrol etmek için hangi ROS konusunun kullanılacağını belirliyor.
-* Iris quadrotor'u simüle edip kontrol etmek istersek aşağı şekilde simülatörü çalıştırıyoruz.
+* Böylece _zephyr0_ isimli uçağı uçarmak istediğimizi klavye kontrolcüsüne belirtmiş oluyoruz.
+* `_name:=` argumanı `keyboard_controler.py` tarafından hangi İHA'nın kontrol edileceğini, pozunu hangi ROS konusundan alacağını ve uçağı kontrol etmek için hangi ROS konusunun kullanılacağını belirliyor.
+* Uçağı uçurmak için `a` tuşuna basıp motoru çalıştırıyoruz. Motorun gücü belirli bir seviyeye geldiğinde uçak kalkış yapacaktır. (_Yaklaşık 400'den sonra uçak ilerlemeye başlayacak ve kalkış yapacaktır._) Daha sonra `q` ve `e` tuşlarıyla uçağın sağ veya sola yönelmesini kontrol ediyoruz. Burada önemli olan basılan tuşların çalışabilmesi için terminal ekranının aktif olması gerekiyor. Yoksa basılan tuşlar `keyboard_controller.py` programı tarafından işlenmiyor.
+
+* **Iris** quadrotor'u klavye ile kontrol etmek için yeni bir terminal ekranında aşağıdaki komutu çalıştırıyoruz.
 ```
-roslaunch uav_gazebo iris_runway.launch
+rosrun sample_team keyboard_controller.py _name:=iris0
 ```
-* Bu komut simülatör ortamını ve uçağı kontrol etmek için gerekli olan ROS modüllerini çalıştırıyor.
-* Quadrotor'u klavye ile kontrol etmek için yeni bir terminal ekranında aşağıdaki komutu çalıştırıyoruz.
-```
-rosrun uav_sample_controller keyboard_controller.py _pose:=iris0_pose _control:=iris0_control _name:=iris0
-```
-* Quadrator'un kalkışını sağlamak için yine `a` tuşuyla tüm motorlara aynı kalkış gücünü veriyoruz. Kalkıştan sonra quadrotor'un hareketini `w` ve `s` veya `q` ve `e` tuşlarıyla yönlendirebilirsiniz.
+* Quadrator'un kalkışını sağlamak için yine `a` tuşuyla tüm motorlara aynı kalkış gücünü veriyoruz. Kalkıştan sonra quadrotor'un hareketini `w` ve `s` veya `q` ve `e` tuşlarıyla yönlendirebilirsiniz. (_Kalkış için 450 hızına kadar çıkmak gerekiyor._)
 * Quadrator'u kontrol ederken dikkat edilmesi gereken diğer bir husus da motor kuvvetidir. Eğer motor kuvveti aynı kalırsa quadrator sürekli olarak yükselmeye devam edecektir. Quadrotor'u belirli yükseklikte tutmak için motor gücünü yüksekliğe göre dinamik olarak ayarlamak gerekmektedir.
