@@ -4,7 +4,7 @@ Parametreler ve değer aralıkları:
 * `num_uavs` 1'den N'e kadar tam sayı. Senaryoda kaç tane İHA'nın kullanılacağını belirler.
 * `comm_distance` 0'dan N'ye kadar reel sayı. Birimi metredir. İki İHA'nın haberleşebilmesi için aralarında olması gereken en büyük uzaklıktır. Eğer iki İHA bu mesafeden daha uzaksa birbirlerine, gönderdikleri mesajlar birbirlerine ulaşmayacaktır.
 * `area_size` sözlük (dict) tipinde bir parametre ve `width` ve `height` diye iki tane anahtarı var. Bu anahtarlar 500 ve 10000 arasında tam sayı değeri alıyor ve birimleri metre. `width`, senaryoda aranması gereken alanın x eksenindeki toplam mesafesini ifade eder. `height`, senaryoda aranması gereken alanın y eksenindeki toplam mesafesini ifade eder.
-* `runway` sözlük (dict) tipinde bir parametre ve `left_bottom` ve `right_top` olmak üzere iki anahtarı var. Bu anahtarlar da sözlük tipinde değer tutuyorlar. Bu değerinde `x` ve `y` olmak üzere iki tane parametresi var. Bu parametrelerin tipi reel sayı ve birimi metredir. Alabileceği değerler -5000 ile 5000 arasındadır.
+* `runway` sözlük (dict) tipinde bir parametre ve `left_bottom` ve `right_top` olmak üzere iki anahtarı var. Bu anahtarlar da sözlük tipinde değer tutuyorlar. Bu değerin `x` ve `y` olmak üzere iki tane parametresi var. Bu parametrelerin tipi reel sayı ve birimi metredir. Alabileceği değerler -5000 ile 5000 arasındadır.
 * `uavs` liste tipinde bir parametre ve her eleman sözlük tipinde değer ifade ediyor. Bu sözlüğün `index`, `type`, `sensor` ve `battery` diye anahtarları vardır.
   * `index` anahtarı 0 ile N arasında tam sayı alır. Özellikleri verilen İHA'nın indeksini verir.
   * `type` anahtarın işaret ettiği değer sadece iki değişik sözcük dizisi alabiliyor; `zephyr` ve `iris`. 
