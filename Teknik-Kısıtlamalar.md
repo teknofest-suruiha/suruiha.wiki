@@ -1,7 +1,7 @@
 Yarışan takımların kodlarının belirli kısıtlamalara uymaları gerekiyor. Herhangi bir takımın bu kısıtlamalara uymadığı tespit edilirse, takım yarışmadan men edilecektir.
 
 ***
-_Herhangi bir dikkatsizlik veya yanlış anlaşılmadan dolayı yarışmadan men edilmemek için eğer belirtilen kısıtlamanın açıklığından emin değilseniz veya sizin özel durumunuzun bu kısıtlamaya uyup uymadığını mutlaka organizasyon ekibiyle iletişime geçip netleştiriniz._
+_Herhangi bir dikkatsizlik veya yanlış anlaşılmadan dolayı yarışmadan men edilmemek için eğer belirtilen kısıtlamanın açıklığından emin değilseniz veya sizin özel durumunuzun kısıtlamaya uyup uymadığından emin değilseniz mutlaka organizasyon ekibiyle iletişime geçip netleştiriniz._
 ***
 ## ROS İletişim Kısıtlamaları
 Aşağıda belirtilen ROS haberleşme biçimleri dışında herhangi bir şekilde İHA'ların birbirleriyle haberleşmeleri yasaktır.
