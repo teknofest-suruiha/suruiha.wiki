@@ -1,1 +1,11 @@
-Pil Yönetimi
+Yarışmada kullanılan tüm İHA'ların pille çalıştığı var sayılmaktadır. Bu sebeple her İHA'nın havada kalma süresi pilinin kapasitesine ve pervanesini ne kadar hızlı çalıştırdığına göre değişmektedir. İHA'ların güç tüketimi her hareketli eklemdeki dış kuvvetlere göre hesaplanır. Yani bir ekleme çok fazla kuvvet uygulanırsa bu pil tüketimini arttıracaktır.
+
+Sabit kanatlı _zephyr_ İHA'sının 3 tane hareketli eklemi bulunmaktadır. Bunlardan bir tanesi arkadaki pervaneyi çalıştırır, diğer ikitanesi sağ ve solda bulunan kanatları hareket ettirmek için kullanılır. Her simülasyon adımında bu hareketli eklemlere uygulanan kuvvetler toplanır ve o İHA için belirlenen çarpım faktörü ile çarpılır. Elde edilen değer pilin kapasitesinden düşülür.
+
+Çoklu döner kanatlı _iris_ İHA'sının 4 tane hareketli eklemi bulunmaktadır. Bunlara uygulanan kuvvetler ve yönleri İHA'yı kontrol edilmek istenen yöne göre değişir ama İHA'nın havada kalabilmesi için tüm bu eklemlere belirli bir kuvvet uygulanması gerekmektedir. Aynı şekilde her simülasyon adımında bu eklemlere uygulanan kuvvetler toplanır ve belirlenen çarpım faktörü ile çarpılır. Elde edilen değer pilin kapasitesinden düşülür.
+
+İHA kontrolcüleri pil durumunu `<uav_name>_battery` isimli ROS konusunu dinleyerek alabilirler. Bu ROS konusundan `UAVBattery` tipinde mesajlar yayınlanır. Bu veri tipi `capacity` ve `remaining` isimli iki alana sahiptir. Bu alanların tipleri de reel sayıdır.
+
+Eğer İHA havadayken pili bitirse bu İHA'yı kontrol etmek için gönderilen komutlar işlenmez ve İHA kontrolsüz şekilde yere çakılır. Mevcut senaryo için bu İHA bir daha kullanılamaz. Eğer İHA pili bitmeden piste geri dönüp iniş yaparsa pili ilk andaki kapasitesine erişecek ve tekrar uçabilir olacaktır.
+
+Pil modülünün kodlarına şurada [https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/battery/battery_manager.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/battery/battery_manager.cpp) ulaşabilirsiniz.
