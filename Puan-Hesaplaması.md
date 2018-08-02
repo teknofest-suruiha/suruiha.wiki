@@ -60,6 +60,6 @@ Puan hesaplama formülü:
 
 * _W_ alanın genişliğini, _H_ alanın yüksekliğini belirtiyor. _cell_ fonksiyonu _i_ ve _j_ indeksiyle gösterilen hücrenin değerini verir. Henüz gözlemlenememiş hücrenin değeri 0, gözlemlenmiş hücrenin değeri 100 olur.
 
-Detaylar için [area_coverage_score.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/area_coverage_score.cpp), [geometry.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/geometry.cpp) ve [coordinate_conversions.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/coordinate_conversions.cpp) dosylarına bakabilirsiniz.
+Detaylar için [area_coverage_score.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/area_coverage_score.cpp), [geometry.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/geometry.cpp) ve [coordinate_conversions.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/coordinate_conversions.cpp) dosyalarına bakılabilir.
 
 
