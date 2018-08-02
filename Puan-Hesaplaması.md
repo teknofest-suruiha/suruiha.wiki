@@ -31,6 +31,14 @@ Puan hesaplama formülü:
 daha sonra eklenecek
 
 ## Gözlemlenen Alan
-İHA'ların üzerinde bulunan sanal kameranın yerde kapsadığı alanlar hesaplanıyor ve bu alanlar ayrık bir harita üzerinde işaretleniyor. Takımın gözlemlenen alan puanı bu gözlemlenen alanın toplam alana oranı olarak 0 la 100 arasında bir değer olarak hesaplanıyor. Bir bölge birden çok İHA tarafından tekrar tekrar gözlemlense dahi puanı etkisi olmamaktadır. Puan hesabı için bir bölgenin bir kere herhangi bir İHA tarafından gözlenmesi yetmektedir.
+İHA'ların üzerinde bulunan sanal kameranın yerde kapsadığı alanlar hesaplanıyor ve bu alanlar simülasyondaki haritadan oluşuturulan ayrık bir harita üzerinde işaretleniyor. Takımın gözlemlenen alan puanı bu gözlemlenen alanın toplam alana oranı olarak 0 la 100 arasında bir değer olarak hesaplanıyor. Bir bölge birden çok İHA tarafından tekrar tekrar gözlemlense dahi puana etkisi olmamaktadır. Puan hesabı için bir bölgenin bir kere herhangi bir İHA tarafından gözlenmesi yetmektedir. Ayrık harita simülasyondaki alanın `resolution` parametresine göre bölütlenmesiyle oluşuyor. Mesela 1000 metreye 1000 metre genişliğindeki bir alanı, `resolution` parametresi 1 olacak şekilde bölütlersek 1000x1000 boyutunda bir matris ile (yani 1 milyon hücre ile) gösteriyoruz. Her adımda İHA'ların sanal sensörlerinin gördüğü alanlar hesaplanıp ayrık harita işaretlenecek hücreler hesaplanıyor ve daha önce işaretlenmemişse işaretleniyor.
 
+Puan hesaplamasında kullanılan değişkenler ve `test0` isimli senaryoda kullanılan değerleri şu şekildedir:
+```
+width (w): 1000
+height (h): 1000
+resolution (r): 1.0
+```
+Puan hesaplama formülü:
+resim olarak eklenecek.
 
