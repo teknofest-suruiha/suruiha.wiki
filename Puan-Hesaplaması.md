@@ -48,5 +48,7 @@ height (h): 1000
 resolution (r): 1.0
 ```
 Puan hesaplama formülü:
-resim olarak eklenecek.
+<p align="center">
+  <img src="occupancy_area_score.png">
+</p>
 
