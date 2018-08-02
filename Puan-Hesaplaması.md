@@ -23,18 +23,20 @@ Puan hesaplama formülümü:
   <img src="terrorist_detection_penalty_calculation.png">
 </p>
 
-_fdc_ kısaltması yanlış tanımlama sayısını gösterir. _fdp_ 0.1 değerinde olduğu için 10 kere yanlış tespit mesajı alınırsa bu alandan alınacak puan sıfır olacaktır.
+* _fdc_ kısaltması yanlış tanımlama sayısını gösterir. _fdp_ 0.1 değerinde olduğu için 10 kere yanlış tespit mesajı alınırsa bu alandan alınacak puan sıfır olacaktır.
 
 ## Teröristlerin Takip Edilmesi
 Teröristler hareket etmeye başladıktan sonra varacakları yere kadar İHA'ların teröristleri takip etmesini bekliyoruz. Takip esnasında sanal kamera tarafından yer üzerinde pozisyonu alınan her teröristin yer control sistemine bildirilmesini bekliyoruz. Gelen mesajlar yer kontrol sistemi tarafından takip edilen teröristlerin izlediği yolu tutuyor. Teröristlerin ilk hareket anından varacakları yere kadar izledikleri patikalar puanlama modülü tarafından kaydediliyor. Daha sonra bu iki patika arasındaki fark dinamik zaman bükmesi algoritmasıyla hesaplanıyor. Bu fark ne kadar azsa takım o kadar yüksek puan alıyor. Bu patika farkı hesaplaması senaryoda takip edilmesi gereken tüm teröristler için yapılıyor.
 
-Puan hesaplamasında kullanılan değişkenler ve `test0` isimli senaryoda kullanılan değerleri şu şekildedir:
-```
-start_time (st): 50000
-max_dist_error (mde): 10
-time_to_track (ttt): 200000
-```
 Puan hesaplama formülü:
+
+<p align="center">
+  <img src="terrorist_tracking_score.png">
+</p>
+
+* _maxCost_ _i_ ninci teröristin simülasyonda takip ettiği gerçek patika vektörünün uzunluklarının toplamına eşittir. Bu aslında teröristin sürekli (0, 0) noktasında bulunduğunu söyleyen bir takımın performansına eşittir.
+* _cost_ _i_ ninci terörist için hesaplanan simülasyonda kaydedilen gerçek patika ile İHA'ların bildirdiği patika arasındaki uzaklığı ifade eder. Takip başarısı yüksek bir İHA için bu değer küçük olacak. Başarısız bir İHA takımı için bu değer büyük olacaktır.
+* _TC_ terörist sayısını verir. Her terörist için 100 üzerinden hesapladığımız takip puanını toplam terörist sayısına bölerek ortalama performansımızı hesaplıyoruz.
 
 ## Gözlemlenen Alan
 İHA'ların üzerinde bulunan sanal kameranın yerde kapsadığı alanlar hesaplanıyor ve bu alanlar simülasyondaki haritadan oluşuturulan ayrık bir harita üzerinde işaretleniyor. Takımın gözlemlenen alan puanı bu gözlemlenen alanın toplam alana oranı olarak 0 la 100 arasında bir değer olarak hesaplanıyor. Bir bölge birden çok İHA tarafından tekrar tekrar gözlemlense dahi puana etkisi olmamaktadır. Puan hesabı için bir bölgenin bir kere herhangi bir İHA tarafından gözlenmesi yetmektedir. Ayrık harita simülasyondaki alanın `resolution` parametresine göre bölütlenmesiyle oluşuyor. Mesela 1000 metreye 1000 metre genişliğindeki bir alanı, `resolution` parametresi 1 olacak şekilde bölütlersek 1000x1000 boyutunda bir matris ile (yani 1 milyon hücre ile) gösteriyoruz. Her adımda İHA'ların sanal sensörlerinin gördüğü alanlar hesaplanıp ayrık harita işaretlenecek hücreler hesaplanıyor ve daha önce işaretlenmemişse işaretleniyor.
