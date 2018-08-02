@@ -2,3 +2,4 @@ Takım kodlarını yarıştırmak için iki ayrı çalıştırma (_launch_) dosy
 ```bash
 roslaunch scenarios run_scenario.launch scenario:=test0
 ```
+Bu komut `test0` isimli senaryonun parametrelerini ROS parametre sunucusuna yükler ve `test0` isimli simülasyon dünyasını `uav_gazebo` ROS paketindeki `worlds` dizininden bularak Gazebo'da çalıştırır.
