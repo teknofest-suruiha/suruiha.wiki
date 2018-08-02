@@ -16,7 +16,12 @@ base_score (bs): 10
 time_to_detect (ttd): 200000
 ```
 Puan hesaplama formülümü:
-daha sonra eklenecek.
+<p align="center">
+  <img src="terrorist_detection_score.svg">
+</p>
+<p align="center">
+  <img src="terrorist_detection_penalty_calculation.svg">
+</p>
 
 ## Teröristlerin Takip Edilmesi
 Teröristler hareket etmeye başladıktan sonra varacakları yere kadar İHA'ların teröristleri takip etmesini bekliyoruz. Takip esnasında sanal kamera tarafından yer üzerinde pozisyonu alınan her teröristin yer control sistemine bildirilmesini bekliyoruz. Gelen mesajlar yer kontrol sistemi tarafından takip edilen teröristlerin izlediği yolu tutuyor. Teröristlerin ilk hareket anından varacakları yere kadar izledikleri patikalar puanlama modülü tarafından kaydediliyor. Daha sonra bu iki patika arasındaki fark dinamik zaman bükmesi algoritmasıyla hesaplanıyor. Bu fark ne kadar azsa takım o kadar yüksek puan alıyor. Bu patika farkı hesaplaması senaryoda takip edilmesi gereken tüm teröristler için yapılıyor.
