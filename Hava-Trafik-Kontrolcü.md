@@ -24,6 +24,6 @@ Kalkış yapmak isteyen İHA'lar `TAKEOFF_REQUEST` komutu gönderip olumlu cevap
 
 İniş yapan İHA'ların hızları belirli değerin altındaysa neredeyse duracak kadar yavaşlamışlarsa, yerden yükseklikleri belirli bir değerden azsa ve pist alanındaysalar iniş işleminin başarıyla gerçekleştiği kabul edilip HTK tarafından simülasyonun başındaki pozisyonuna yerleştiriliyor. (_Simülasyonun başında İHA'lar pistin en önünde sırayla dizili bulunurlar._)
 
-HTK ile İHA'ların arasındaki mesajlaşmanın nasıl olabileceğine dair daha iyi fikir sahip olmak için (air_traffice_manager)[https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/air_traffic_manager.py] modülü incelenebilir.
+HTK ile İHA'ların arasındaki mesajlaşmanın nasıl olabileceğine dair daha iyi fikir sahip olmak için [air_traffic_manager](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/air_traffic_manager.py) modülü incelenebilir.
 
 
