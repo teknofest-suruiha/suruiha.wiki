@@ -17,10 +17,10 @@ time_to_detect (ttd): 200000
 ```
 Puan hesaplama formülümü:
 <p align="center">
-  <img src="terrorist_detection_score.svg">
+  <img src="terrorist_detection_score.svg?sanitize=true">
 </p>
 <p align="center">
-  <img src="terrorist_detection_penalty_calculation.svg">
+  <img src="terrorist_detection_penalty_calculation.svg?sanitize=true">
 </p>
 
 ## Teröristlerin Takip Edilmesi
