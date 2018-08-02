@@ -52,3 +52,6 @@ Puan hesaplama formülü:
   <img src="occupancy_area_score.png">
 </p>
 
+* _W_ alanın genişliğini, _H_ alanın yüksekliğini belirtiyor. _cell_ fonksiyonu _i_ ve _j_ indeksiyle gösterilen hücrenin değerini verir. Henüz gözlemlenememiş hücrenin değeri 0, gözlemlenmiş hücrenin değeri 100 olur.
+
+
