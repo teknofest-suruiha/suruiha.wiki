@@ -5,6 +5,8 @@ Teröristlerin takip edilmesi:      0.4
 Gözlemlenen alan:                  0.3
 ```
 
+Takımlar anlık puanlarını `/score` ROS konusundan alırlar. Bu konudan `UAVScore` tipinde mesaj gelir. `UAVScore` mesajının `area_score`, `detection_score`, `tracking_score` ve `total_score` alanları vardır. Bu alanların tipi reel sayıdır. Takımların senaryo başarıları `total_score` üzerinden hesaplanacaktır.
+
 ## Teröristlerin Yerlerinin Tespit Edilmesi
 Yarışma senaryolarında simülasyonun belirli bir anında bir veya birden çok terörist bir binadan hareket etmeye başlayacaklardır. Bu hareket anında İHA'lar kullandıkları sanal kamera sensörleri ile teröristlerin harekete başladıkları binayı tespit edip yer kontrol sistemine bildirmeleri gerekmektedir. Yanlış bildirimler takımların ceza puanı almasına yol açacaktır. Alınan cezalar takımın aldığı toplam puan ile çarpılıp doğru tespit ile aldığı puanın da daha düşmesine yol açacaktır. Puan hesaplaması teröristler harekete geçtikten sonra başlayacak ve ne kadar erken tespit edilirse alınan puan o kadar yüksek olacaktır.
 
