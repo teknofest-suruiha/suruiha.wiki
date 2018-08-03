@@ -18,4 +18,5 @@ Takımın ROS düğümü ya `iris` ya da `zephyr` İHA'larından birini seçer. 
 
 Aynı şekilde iniş yapmak isteyen İHA bu modülün `landing_request` metodunu çağırır. Metod `True` dönerse İHA iniş için onaylanmış demektir. Ayrıca iniş pozunu öğrenmek için de bu modülün `get_landing_pose` metodu çağırılır. Bu method iki tane 6 boyutlu liste geri döner. Bu listelerin ilki inişe başlanacak pozisyonu ve ikincisi inişin sonlanması gereken pozisyonu verir. Bu liste elemanlarının sırası şu şekildedir `x y z pitch roll yaw`.
 
-
+## Puan Modülü
+İHA takımı anlık olarak mevcut puanını `/score` ROS konusundan dinler. ROS konusunda yayınlanan mesajların tipi `UAVScore`'dur. `UAVScore`, `area_score`, `detection_score`, `tracking_score` ve `total_score` alanlarına sahiptir. Bu alanların veri tipi reel sayıdır. Her bir alan 0 ile 100 arasında değer alır. Bu değerler [score_calculator](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/score_calculator.cpp) modülü tarafından belirli aralıklarla hesaplanarak yayınlanır. Örnek takım kodunda [score_manager](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/score_manager.py) puan ROS konusunu dinleyip mevcut puanı diğer modüllere sunar.
