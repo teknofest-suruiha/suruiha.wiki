@@ -25,3 +25,12 @@ Aynı şekilde iniş yapmak isteyen İHA bu modülün `landing_request` metodunu
 
 ## Puan Modülü
 İHA takımı anlık olarak mevcut puanını `/score` ROS konusundan dinler. ROS konusunda yayınlanan mesajların tipi `UAVScore`'dur. `UAVScore`, `area_score`, `detection_score`, `tracking_score` ve `total_score` alanlarına sahiptir. Bu alanların veri tipi reel sayıdır. Her bir alan 0 ile 100 arasında değer alır. Bu değerler [score_calculator](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/score_calculator.cpp) modülü tarafından belirli aralıklarla hesaplanarak yayınlanır. Örnek takım kodunda [score_manager](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/score_manager.py) puan ROS konusunu dinleyip mevcut puanı diğer modüllere sunar.
+
+## Terörist Tanıma
+İHA takımının terörist tanıma ve takip etmeden puan alabilmesi için puanlama modülünün dinlediği ROS konularına mesaj göndermesi gerekir. 
+
+Simülasyon terörist tanıma puanlama modülü `terrorist_detection` ROS konusunu dinler. Bu konu `std_msgs/String` veri tipinde mesaj almaktadır. Terörist tanıma puanlamanın amacı teröristlerin çıktığı binayı hareket etmeye başladıkları süreden itibaren en erken haber vermeye göre puanlanır. Yanlış bildirimler alınacak puanın düşmesine yol açar.
+
+Simülasyon terörist takip puanlama modülü `terrorist_tracking` ROS konusunu dinler. Bu konu `UAVTracking` tipinde mesajlar alır. `UAVTracking` tipi `names` ve `poses` liste tipinde alanlara sahiptir. İHA takımı gördüğü terröstlerin model ismini ve pozisyonunu puanlama modülüne gönderir. İHA takımının gönderdiği terörist patikası simülasyondaki asıl patika ile _dinamik zaman bükmesi_ algoritmasıyla karşılaştırılır. Modül, iHA takımından gelen patikanın gerçek patikaya olan yakınlığı oranında puan hesaplar.
+
+Örnek kodda [terrorist_detector.py](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/terrorist_detector.py) modülü gelen sensörden gelen mesajları değerlendirerek. Terörist tanıma ve takip modüllerinin puanlaması için gerekli mesajları gönderir.
