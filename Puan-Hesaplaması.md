@@ -30,7 +30,7 @@ Puan hesaplama formülümü:
 Detaylar için [detection_score.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/detection_score.cpp) dosyasına bakılabilir.
 
 ## Teröristlerin Takip Edilmesi
-Teröristler hareket etmeye başladıktan sonra varacakları yere kadar İHA'ların teröristleri takip etmesini bekliyoruz. Takip esnasında sanal kamera tarafından yer üzerinde pozisyonu alınan her teröristin yer control sistemine bildirilmesini bekliyoruz. Gelen mesajlar yer kontrol sistemi tarafından takip edilen teröristlerin izlediği yolu tutuyor. Teröristlerin ilk hareket anından varacakları yere kadar izledikleri patikalar puanlama modülü tarafından kaydediliyor. Daha sonra bu iki patika arasındaki fark [dinamik zaman bükmesi algoritmasıyla](https://en.wikipedia.org/wiki/Dynamic_time_warping) hesaplanıyor. Bu fark ne kadar azsa takım o kadar yüksek puan alıyor. Bu patika farkı hesaplaması senaryoda takip edilmesi gereken tüm teröristler için yapılıyor.
+Teröristler hareket etmeye başladıktan sonra varacakları yere kadar İHA'ların teröristleri takip etmesi beklenmektedir. Takip esnasında sanal kamera tarafından yer üzerinde pozisyonu alınan her teröristin yer control sistemine bildirilmesi beklenir. Gelen mesajlar yer kontrol sistemi tarafından takip edilen teröristlerin izlediği yolu tutar. Teröristlerin ilk hareket anından varacakları yere kadar izledikleri patikalar puanlama modülü tarafından kaydedilir. Daha sonra bu iki patika arasındaki fark [dinamik zaman bükmesi algoritmasıyla](https://en.wikipedia.org/wiki/Dynamic_time_warping) hesaplanır. Bu fark ne kadar azsa takım o kadar yüksek puan alır. Bu patika farkı hesaplaması senaryoda takip edilmesi gereken tüm teröristler için yapılır.
 
 Puan hesaplama formülü:
 
@@ -40,12 +40,12 @@ Puan hesaplama formülü:
 
 * _maxCost_ _i_ ninci teröristin simülasyonda takip ettiği gerçek patika vektörünün uzunluklarının toplamına eşittir. Bu aslında teröristin sürekli (0, 0) noktasında bulunduğunu söyleyen bir takımın performansına eşittir.
 * _cost_ _i_ ninci terörist için hesaplanan simülasyonda kaydedilen gerçek patika ile İHA'ların bildirdiği patika arasındaki uzaklığı ifade eder. Takip başarısı yüksek bir İHA için bu değer küçük olacak. Başarısız bir İHA takımı için bu değer büyük olacaktır.
-* _TC_ terörist sayısını verir. Her terörist için 100 üzerinden hesapladığımız takip puanını toplam terörist sayısına bölerek ortalama performansımızı hesaplıyoruz.
+* _TC_ terörist sayısını verir. Her terörist için 100 üzerinden hesaplanan takip puanını toplam terörist sayısına bölünerek ortalama performans hesaplanır.
 
-Detaylar için [tracking_score.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/tracking_score.cpp) ve [dtw.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/dtw.cpp) dosylarına bakılabilir.
+Detaylar için [tracking_score.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/tracking_score.cpp) ve [dtw.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/dtw.cpp) dosyalarına bakılabilir.
 
 ## Gözlemlenen Alan
-İHA'ların üzerinde bulunan sanal kameranın yerde kapsadığı alanlar hesaplanıyor ve bu alanlar simülasyondaki haritadan oluşuturulan ayrık bir harita üzerinde işaretleniyor. Ayrık harita `nav_msgs/OccupancyGrid` veri tipiyle gösteriliyor. Takımın gözlemlenen alan puanı bu gözlemlenen alanın toplam alana oranı olarak 0 la 100 arasında bir değer olarak hesaplanıyor. Bir bölge birden çok İHA tarafından tekrar tekrar gözlemlense dahi puana etkisi olmamaktadır. Puan hesabı için bir bölgenin bir kere herhangi bir İHA tarafından gözlenmesi yetmektedir. Ayrık harita simülasyondaki alanın `resolution` parametresine göre bölütlenmesiyle oluşuyor. Mesela 1000 metreye 1000 metre genişliğindeki bir alanı, `resolution` parametresi 0.5 olacak şekilde bölütlersek 2000x2000 boyutunda bir matris ile (yani 4 milyon hücre ile) gösteriyoruz. Her adımda İHA'ların sanal sensörlerinin gördüğü alanlar hesaplanıp ayrık haritada işaretlenecek hücreler hesaplanıyor ve daha önce işaretlenmemişse işaretleniyor.
+İHA'ların üzerinde bulunan sanal kameranın yerde kapsadığı alanlar hesaplanır ve bu alanlar simülasyondaki haritadan oluşturulan ayrık bir harita üzerinde işaretlenir. Ayrık harita `nav_msgs/OccupancyGrid` veri tipiyle gösterilir. Takımın gözlemlenen alan puanı bu gözlemlenen alanın toplam alana oranı olarak 0 la 100 arasında bir değer olarak hesaplanır. Bir bölge birden çok İHA tarafından tekrar tekrar gözlemlense dahi puana etkisi olmamaktadır. Puan hesabı için bir bölgenin bir kere herhangi bir İHA tarafından gözlenmesi yetmektedir. Ayrık harita simülasyondaki alanın `resolution` parametresine göre bölütlenmesiyle oluşur. Mesela 1000 metreye 1000 metre genişliğindeki bir alanı, `resolution` parametresi 0.5 olacak şekilde bölütlenirrse 2000x2000 boyutunda bir matris ile (yani 4 milyon hücre ile) gösterilir. Her adımda İHA'ların sanal sensörlerinin gördüğü alanlar hesaplanıp ayrık haritada işaretlenecek hücreler hesaplanır ve daha önce işaretlenmemişse işaretlenir.
 
 Puan hesaplamasında kullanılan değişkenler ve `test0` isimli senaryoda kullanılan değerleri şu şekildedir:
 ```
@@ -58,7 +58,7 @@ Puan hesaplama formülü:
   <img src="occupancy_area_score.png">
 </p>
 
-* _W_ alanın genişliğini, _H_ alanın yüksekliğini belirtiyor. _cell_ fonksiyonu _i_ ve _j_ indeksiyle gösterilen hücrenin değerini verir. Henüz gözlemlenememiş hücrenin değeri 0, gözlemlenmiş hücrenin değeri 100 olur.
+* _W_ alanın genişliğini, _H_ alanın yüksekliğini belirtir. _cell_ fonksiyonu _i_ ve _j_ indeksiyle gösterilen hücrenin değerini verir. Henüz gözlemlenememiş hücrenin değeri 0, gözlemlenmiş hücrenin değeri 100 olur.
 
 Detaylar için [area_coverage_score.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/area_coverage_score.cpp), [geometry.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/geometry.cpp) ve [coordinate_conversions.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/score_calculator/coordinate_conversions.cpp) dosyalarına bakılabilir.
 
