@@ -12,4 +12,4 @@ Aşağıda belirtilen ROS haberleşme biçimleri dışında herhangi bir şekild
 5. İHA'lar takımlarının mevcut performansını takip etmek için `/score` konusunu dinleyebilir. Yarışma sistemindeki hesaplama yüküne göre her 5 saniye ile 0.5 saniye arasında bu konudan mesaj yayınlanacaktır.
 
 ## Süreçler Arası İletişim
-Hertürlü süreçler arası iletişim (interprocess communication) yöntemi yasaktır. Yarışma esnasında verilen kodlar incelenip böyle bir durum tespit edilirse takım yarışmadan men edilecektir. Her İHA tamamen ayrık bir süreç (process) şeklinde çalıştırılacaktır.
+Her türlü süreçler arası iletişim (interprocess communication) yöntemi yasaktır. Yarışma esnasında verilen kodlar incelenip böyle bir durum tespit edilirse takım yarışmadan men edilecektir. Her İHA tamamen ayrık bir süreç (process) şeklinde çalıştırılacaktır.
