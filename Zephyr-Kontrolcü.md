@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="zephyr_model.jpg">
+</p>
+
 Zephyr yarışmada kullanılacak sabit kanatlı İHA modelidir. Gazebo simülatöründe bulunan aerodinamik prensiplere göre çalışan model kullanılmıştır. Bu model için kendi alt seviye kontrolcümüzü geliştirdik. Bu alt seviye kontrolcü İHA'yı kontrol etmek için `<uav_name>_control` ROS konusuna gelen `geometry_msgs/Twist` tipindeki mesajları işlemektedir. `Twist` mesajında doğrusal x ekseninde verilen değer sabit kanatlı İHA'nın pervanesinin hızını belirler. 
 
 Açısal x ekseninde (_pitch_ değeri) verilen değer alt seviye kontrolcü tarafından sağ ve sol kanatların pozisyonları kontrol edilerek ulaşılır. Bu değer İHA'nın yükselme veya alçalma açısını belirler.
