@@ -1,3 +1,5 @@
+Örnek yarışma takım kodları şu depoda bulunuyor: [https://github.com/teknofest-suruiha/suruiha_sample_team](https://github.com/teknofest-suruiha/suruiha_sample_team)
+
 ## Senaryo Parametreleri
 Senaryo parametreleri Gazebo simülatörünü çalıştıran _launch_ dosyası ([run_scenario.launch](https://github.com/teknofest-suruiha/suruiha/blob/master/scenarios/launch/run_scenario.launch)) tarafından ROS parametre sunucusuna yükleniyor. _Parametre sunucusu hakkında detaylı bilgilere şuradan ulaşılabilir. [http://wiki.ros.org/Parameter Server](http://wiki.ros.org/Parameter%20Server)_
 
