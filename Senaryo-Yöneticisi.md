@@ -1,3 +1,3 @@
-Senaryo yöneticisi modülü senaryonun belirli süre boyunca çalıştırılmasını sağlıyor. Bu bilgiyi dünya dosyasındaki (*.world) `sim_duration` parametresinden alır. Simülasyon saati bu parametre ile belirtilen süreye ulaştığında modül simülasyonu durdurur.
+Senaryo yöneticisi modülü senaryonun belirli süre boyunca çalıştırılmasını sağlar. Bu bilgiyi dünya dosyasındaki (*.world) `sim_duration` parametresinden alır. Simülasyon saati bu parametre ile belirtilen süreye ulaştığında modül simülasyonu durdurur.
 
 Detaylar için [scenario_manager.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/scenario_manager/scenario_manager.cpp) dosyasına bakılabilir.
