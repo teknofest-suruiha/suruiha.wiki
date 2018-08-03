@@ -11,6 +11,8 @@ uav_index = int(sys.argv[1])
 ```
 Takımın ROS düğümü ya `iris` ya da `zephyr` İHA'larından birini seçer. Seçilen İHA tipini `uav_index` ile birleştirip kontrol edeceği İHA'yı belirler. Mesela `uav_index`'in değeri `1` olsun. O halde ya `zephyr1` yada `iris1` İHA'sını kontrol etmesi gerekiyor.
 
+[uav_controller.py](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/scripts/uav_controller.py) İHA seçimine bir örnektir. Bu örnek kodda `uav_controller` modülü gelen indeks parametresi çiftse `zephyr` seçiyor tekse `iris` seçiyor.
+
 ## Hava Trafik Yöneticisi
 İHA'ların kalkış ve iniş yapabilmeleri için _Hava Trafik Kontrolcüsünden_ onay almaları gerekmektedir. Bunun için `/air_traffic_control` ROS servisine `AirTraffic` servis mesajı tipinde mesaj gönderirler. Her ROS servis mesajının `request` ve `response` diye iki alanı olur. `request` alanı `sender` ve `command` isminde iki alandan oluşuyor. Bu alanların veri tipi metin dizisi. `response` alanı metin dizisi tipindeki `result` alanına sahiptir. [air_traffic_manager.py](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/air_traffic_manager.py) modülü tüm iletişimi basitleştirir. Mesela kalkış yapmak isteyen İHA bu modülün `takeoff_request` metodunu çağırır. Eğer bu method `True` dönerse İHA kalkış için izin almış ve kalkışa hazır demektir.
 
