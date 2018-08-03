@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="iris_model.jpg">
+</p>
+
 Gazebo simülasyonunda İris çok rotorlu İHA'sı aerodinamik hesaplamalarına göre kontrol edilmektedir. Gazebo'da hazır bulunan iris modelini kullanılıyor. Bu model için geliştirilmiş sadece ArduCopter eklentisi var. Bu sebeple kendi kontrolcümüzü geliştirdik.
 
 Kontrolcü `geometry_msgs/Twist` tipinde mesajları `<uav_name>_control` ROS konusunda dinler. `Twist` veri tipi doğrusal ve açısal olmak üzere iki alanda hız komutları vermeyi sağlar. Kontrolcü dört pervaneye verilecek ana hızı `linear.z` (doğrusal z ekseni) alanından alır. Pervanelere verilen bu hız komutu belirli bir seviyeyi geçtiğinde (yaklaşık 440-460) İHA havalanmaya başlar. İHA'nın hareketini açısal hız alanına verilen değerler belirler.
