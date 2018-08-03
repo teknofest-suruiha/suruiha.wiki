@@ -1,4 +1,7 @@
 # Teknofest Istanbul Sürü İHA Teknik Doküman
+<p align="center">
+  <img src="suruiha.jpg">
+</p>
 * [Organizasyon Ekibi](https://github.com/okanasik/suruiha/wiki/Organizasyon-Ekibi)
 * Kurulum
   * [Sistem Kurulumu](https://github.com/okanasik/suruiha/wiki/Sistem-Kurulumu)
