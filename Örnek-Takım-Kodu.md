@@ -1,12 +1,19 @@
 ## Senaryo Parametreleri
-Senaryo parametreleri Gazebo simülatörünü çalıştıran betik tarafından ROS parametre sunucusuna yüklüyor. _Parametre sunucusu hakkında detaylı bilgilere şuradan ulaşılabilir. [http://wiki.ros.org/Parameter Server](http://wiki.ros.org/Parameter%20Server)_
+Senaryo parametreleri Gazebo simülatörünü çalıştıran _launch_ dosyası ([run_scenario.launch](https://github.com/teknofest-suruiha/suruiha/blob/master/scenarios/launch/run_scenario.launch)) tarafından ROS parametre sunucusuna yükleniyor. _Parametre sunucusu hakkında detaylı bilgilere şuradan ulaşılabilir. [http://wiki.ros.org/Parameter Server](http://wiki.ros.org/Parameter%20Server)_
 
-Örnek takım kodunda bulunan `src/sample_team/scenario.py` modülü parametre sunucusundan mevcut çalışan senaryoya ait parametreleri alıyor.
+Örnek takım kodunda bulunan [scenario.py](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/scenario.py) modülü parametre sunucusundan mevcut çalışan senaryoya ait parametreleri alır.
 
 ## İHA Seçimi
-`run_uav.launch` takımın ROS düğümünü çalıştırır. Takımın ROS düğümü senaryoda listelenen İHA'lardan birisini kontrol etmeyi seçer. İHA seçilirken parametre olarak sağlanan `uav_index` parametresine göre hangi İHA'yı seçeceğini belirler. `uav_index` parametresini ROS düğümünde şu şekilde alınıyor;
+`run_uav.launch` takımın ROS düğümünü çalıştırır. Takımın ROS düğümü senaryoda listelenen İHA'lardan birisini kontrol etmeyi seçer. İHA seçilirken parametre olarak sağlanan `uav_index` parametresine göre hangi İHA'yı seçeceğini belirler. `uav_index` parametresini ROS düğümünde şu şekilde alınır;
 ```python
 import sys
 uav_index = int(sys.argv[1])
 ```
 Takımın ROS düğümü ya `iris` ya da `zephyr` İHA'larından birini seçer. Seçilen İHA tipini `uav_index` ile birleştirip kontrol edeceği İHA'yı belirler. Mesela `uav_index`'in değeri `1` olsun. O halde ya `zephyr1` yada `iris1` İHA'sını kontrol etmesi gerekiyor.
+
+## Hava Trafik Yöneticisi
+İHA'ların kalkış ve iniş yapabilmeleri için _Hava Trafik Kontrolcüsünden_ onay almaları gerekmektedir. Bunun için `/air_traffic_control` ROS servisine `AirTraffic` servis mesajı tipinde mesaj gönderirler. Her ROS servis mesajının `request` ve `response` diye iki alanı olur. `request` alanı `sender` ve `command` isminde iki alandan oluşuyor. Bu alanların veri tipi metin dizisi. `response` alanı metin dizisi tipindeki `result` alanına sahiptir. [air_traffic_manager.py](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/air_traffic_manager.py) modülü tüm iletişimi basitleştirir. Mesela kalkış yapmak isteyen İHA bu modülün `takeoff_request` metodunu çağırır. Eğer bu method `True` dönerse İHA kalkış için izin almış ve kalkışa hazır demektir.
+
+Aynı şekilde iniş yapmak isteyen İHA bu modülün `landing_request` metodunu çağırır. Metod `True` dönerse İHA iniş için onaylanmış demektir. Ayrıca iniş pozunu öğrenmek için de bu modülün `get_landing_pose` metodu çağırılır. Bu method iki tane 6 boyutlu liste geri döner. Bu listelerin ilki inişe başlanacak pozisyonu ve ikincisi inişin sonlanması gereken pozisyonu verir. Bu liste elemanlarının sırası şu şekildedir `x y z pitch roll yaw`.
+
+
