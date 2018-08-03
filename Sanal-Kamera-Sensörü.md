@@ -10,6 +10,6 @@ Sanal kameranın görüş alanı hesaplanırken, önce İHA'nın sanal kameranı
 
 İHA sensör mesajlarını `<uav_name>_sensor` konusundan dinler. Mesela İHA'nın adı `zephyr0` ise sensör mesajları `zephyr0_sensor` konusundan dinlenecektir.
 
-Sanal kamera sensörünün çalışma yüksekliği aralığını senaryo parametrelerinden `min_height` ve `max_height` olarak alır. Sensör simülasyondaki modelleri ancak bu yükselik aralığındaysa algılayacaktır.
+Sanal kamera sensörünün çalışma yüksekliği aralığını senaryo parametrelerinden `min_height` ve `max_height` olarak alır. Sensör simülasyondaki modelleri ancak bu yükseklik aralığındaysa algılayacaktır.
 
 Detaylar için [uav_sensor.cpp](https://github.com/teknofest-suruiha/suruiha/blob/master/suruiha_gazebo_plugins/src/uav_sensor/uav_sensor.cpp) dosyasına bakılabilir.
