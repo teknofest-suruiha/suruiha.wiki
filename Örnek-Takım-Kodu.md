@@ -38,4 +38,12 @@ Simülasyon terörist takip puanlama modülü `terrorist_tracking` ROS konusunu 
 ## Görev Planlayıcısı
 Örnek kodda çok basit bir görev planlayıcısı modülü ([task_planner.py](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/task_planner.py)) çalışmaktadır. Bu modül en basit şekliyle durum tabanlı bir planlıyıcıdır. Önce kalkış durumunda göre İHA'nın kalkış yapmasını sağlar. Sonra kalkış durumu tamamlanınca görev noktalarını takip etme durumuna geçer. İHA'yı o İHA tipi için geliştirdiğimiz örnek üst seviye kontrolcüyü ([zephyr_controller.py](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/zephyr_controller.py) [iris_controller.py](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/iris_controller.py)) kullanarak yapar. Bu örnek görev yöneticisi tüm görev noktalarını gezince inişe geçer. Takımların gözlemlenen alanı mümkün olduğunca arttırmak için İHA'ların havada kalması önemlidir. Bu duruma tek istisna pil durumudur. Eğer İHA'nın pili bitmeye yakınsa iniş yapıp pilini değiştirip tekrar görevine devam etmesi gerekir.
 
+## Zephyr Üst Seviye Kontrolcüsü
+Zephyr tipinde İHA'yı kontrol etmek için bir tane basit bir üst seviye kontrolcü ([zephyr_controller.py](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/zephyr_controller.py)) geliştirdik. Bu üst seviye kontrolcü sayesinde görev planlaması yaparken uçağın kalkışı ve havada kalması gibi detaylarla uğraşmıyoruz. Bu kontrolcüye İHA'nın yapması gereken görevi söylüyoruz tüm her şey modül tarafından gerçekleştiriliyor. *Bu kontrolcünün amacı takımlara örnek oluşturmasıdır. Bundan daha iyi çalışan kontrolcüler geliştirmek mümkündür.*
 
+Bu kontrolcü kullanılarak İHA'nın kalkışı, inişi, bir pozisyona ve yüksekliğe gitmesi mümkün olmaktadır.
+
+## Iris Üst Seviye Kontrolcüsü
+Iris tipinde İHA'yı kontrol etmek için üst seviye kontrolcü ([iris_controller.py](https://github.com/teknofest-suruiha/suruiha_sample_team/blob/master/sample_team/src/sample_team/iris_controller.py)) geliştirdik. Bu üst seviye kontrolcü sayesinde alt seviye detaylarla uğraşmadan İHA'ya görev seviyesinde komutlar verebiliyoruz. *Bu kontrolcünün amacı takımlara örnek oluşturmasıdır. Bundan daha iyi çalışan kontrolcüler geliştirmek mümkündür.*
+
+Bu kontrolcü kullanılarak İHA'nın kalkışı, inişi, bir pozisyona ve yüksekliğe ulaşması ve belirli bir pozisyon ve yükseklikte sabit kalması mümkün olmaktadır.
