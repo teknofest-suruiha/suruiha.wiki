@@ -2,10 +2,10 @@ Yarışma kodları o günün başında ve belirlenen saatlerde organizasyon ekib
 
 Takımlar kodlarını bir USB bellek aracılığıyla ileteceklerdir. Takımların kodları **sadece bir tane** ROS paketinden oluşacaktır. Paket isimlerinin diğer takımlarla karışmaması için paketin ismi sadece takım adından oluşmalıdır. Takım isminde türkçeye özgü karakterler varsa bunlar en yakın latin karakterlere cevrilmeli ve birden çok kelimeden oluşuyorsa kelimeler arasında alt tire konulması gerekmektedir. Mesela takım ismi `Sürü Hazerfan` olsun paket adı ve dizin adı `suru_hazerfan` olmalıdır. Takımlar organizasyona bir dizinden oluşan bu ROS paketini vereceklerdir. Takımın ROS paketinin içinde `launch` dizininde `run_uav.launch` isimli bir *launch* dosyası olacak. Yarışma esnasında bu *launch* `uav_index` parametresi ile o senaryoda izin verilen İHA sayısı kadar çalıştırılacaktır. Mesela iki tane İHA kullanılacak bir senaryoda aşağıdaki komutlar iki ayrı konsolda çalıştırılacaktır.
 ```
-roslaunch sample_team run_uav.launch uav_index:=0
-roslaunch sample_team run_uav.launch uav_index:=1
+roslaunch suru_hazerfan run_uav.launch uav_index:=0
+roslaunch suru_hazerfan run_uav.launch uav_index:=1
 ```
-Bu örnekte takımın adı `sample_team` ve iki komut arasındaki farkın `uav_index` olduğuna dikkat edilmesi gerekiyor.
+Bu örnekte takımın adı `suru_hazerfan` ve iki komut arasındaki farkın `uav_index` olduğuna dikkat edilmesi gerekiyor.
 
 Takımlar `run_uav.launch` ile genel bir İHA kodu çalıştıracaktır. Bu kod senaryoya ait parametreleri okuyup hangi İHA'yı kontrol edeceğine karar verecek ve o İHA ile ilgili ROS konularını dinleyebilir ve mesaj gönderebilir olacaktır. Mesela yukarıdaki örneği düşünürsek ilk komutla çalıştırılan ROS düğümü `iris0` ve ikinci komutla çalıştırılan ROS düğümü `zephyr1` isimli İHA'yı kontrol edebilir. İstediği İHA türünü seçebilir ama İHA'ların indekslerini `uav_index` parametresinden alması gerekmektedir.
 
