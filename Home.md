@@ -23,5 +23,5 @@
   * [Senaryonun Çalıştırılması](Senaryonun-Çalıştırılması)
   * [Teknik Kısıtlamalar](Teknik-Kısıtlamalar)
   * [Yarışma Kodlarının Teslimi](Yarışma-Kodlarının-Teslim-Edilmesi)
-  * [Örnek Takım Kodu](Örnek-Takım-Kodu)
+* [Örnek Takım Kodu](Örnek-Takım-Kodu)
 * [Sık Sorulan Sorular](Sık-Sorulan-Sorular)
