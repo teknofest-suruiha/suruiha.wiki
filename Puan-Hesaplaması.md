@@ -17,7 +17,7 @@ false_detection_penalty (fdp): 0.1
 base_score (bs): 10
 time_to_detect (ttd): 200000
 ```
-Puan hesaplama formülümü:
+Puan hesaplama formülü:
 <p align="center">
   <img src="terrorist_detection_score.png">
 </p>
